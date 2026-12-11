@@ -1425,11 +1425,16 @@ if (REDUCED) {
   let lastY = 0;
   window.addEventListener("touchstart", (e) => { lastY = e.touches[0].clientY; }, { passive: true });
   window.addEventListener("touchmove", (e) => {
-    if (expanded && window.scrollY > 5) return;
-    e.preventDefault();
     const y = e.touches[0].clientY;
     const d = lastY - y;
     lastY = y;
+    if (expanded) {
+      if (window.scrollY > 5 || d > 0) return;
+      e.preventDefault();
+      step(d * 0.005);
+      return;
+    }
+    e.preventDefault();
     step(d * 0.005);
   }, { passive: false });
 
